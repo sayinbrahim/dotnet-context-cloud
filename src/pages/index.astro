@@ -1,0 +1,253 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const tryItLinks = [
+  {
+    name: "dotnet-context-mcp",
+    source: "npm",
+    href: "https://www.npmjs.com/package/dotnet-context-mcp",
+  },
+  {
+    name: "ef-migration-safety",
+    source: "NuGet",
+    href: "https://www.nuget.org/packages/EfMigrationSafety.Cli",
+  },
+  {
+    name: "VS Code / Cursor extension",
+    source: "Open VSX",
+    href: "https://open-vsx.org/extension/sayinbrahim/dotnet-context-mcp",
+  },
+];
+
+const articles = [
+  {
+    title: "Two Runtimes, One Protocol",
+    href: "https://medium.com/@sayinhalil23/two-runtimes-one-protocol-bridging-typescript-and-net-with-mcp-fd4f9e06e02b",
+  },
+  {
+    title: "Why Your AI Agent Keeps Breaking EF Core Migrations",
+    href: "https://medium.com/@sayinhalil23/why-your-ai-agent-keeps-breaking-ef-core-migrations-0910b635636e",
+  },
+];
+---
+
+<Layout
+  title="dotnet-context Cloud — Compiler-aware AI for .NET"
+  description="Hosted MCP server for EF Core migration safety. Roslyn-powered. Coming Q4 2026."
+>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">dotnet-context Cloud</p>
+      <h1>Give your AI agent a compiler-aware view of your .NET solution.</h1>
+      <p class="subtitle">
+        Hosted MCP server for EF Core migration safety. Roslyn-powered. Coming Q4 2026.
+      </p>
+      <a class="cta" href="mailto:sayinhalil23@gmail.com?subject=dotnet-context%20beta">
+        Join Beta Waitlist
+      </a>
+    </section>
+
+    <section class="problem">
+      <p>AI agents can't grep a compiler.</p>
+      <p>Migration bugs hit production silently.</p>
+      <p>Roslyn has the answer. AI doesn't ask.</p>
+    </section>
+
+    <section class="building">
+      <h2>What we're building</h2>
+      <ul>
+        <li>Hosted MCP server — no local setup</li>
+        <li>OAuth via Claude Code, Cursor, Continue.dev</li>
+        <li>Focus on EF Core migration safety</li>
+        <li>9 Roslyn tools, custom analyzer plugins</li>
+      </ul>
+    </section>
+
+    <section class="try-it">
+      <h2>Try it locally today</h2>
+      <div class="cards">
+        {
+          tryItLinks.map((link) => (
+            <a class="card" href={link.href} target="_blank" rel="noopener noreferrer">
+              <span class="card-source">{link.source}</span>
+              <span class="card-name">{link.name}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="story">
+      <h2>Read the story</h2>
+      <div class="cards">
+        {
+          articles.map((article) => (
+            <a class="card" href={article.href} target="_blank" rel="noopener noreferrer">
+              <span class="card-source">Medium</span>
+              <span class="card-name">{article.title}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <footer>
+      <p>Built by Halil İbrahim Sayın</p>
+      <p class="links">
+        <a href="https://github.com/sayinbrahim" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a
+          href="https://www.linkedin.com/in/halil-ibrahim-say%C4%B1n-0a8760115/"
+          target="_blank"
+          rel="noopener noreferrer">LinkedIn</a
+        >
+        <span aria-hidden="true">·</span>
+        <a href="https://medium.com/@sayinhalil23" target="_blank" rel="noopener noreferrer">Medium</a>
+      </p>
+    </footer>
+  </main>
+</Layout>
+
+<style>
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem 4rem;
+  }
+
+  section {
+    margin-bottom: 4.5rem;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.2;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    max-width: 34rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #041610;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  .cta:hover {
+    background: var(--accent-dim);
+    text-decoration: none;
+  }
+
+  .problem {
+    border-left: 2px solid var(--border);
+    padding-left: 1.5rem;
+  }
+
+  .problem p {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .problem p:last-child {
+    color: var(--accent);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .building ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--text-dim);
+  }
+
+  .building li::before {
+    content: "→ ";
+    color: var(--accent);
+  }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .card-source {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .card-name {
+    font-size: 0.95rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
+  footer p {
+    margin-bottom: 0.5rem;
+  }
+
+  .links a {
+    color: var(--text-dim);
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  .links span {
+    margin: 0 0.4rem;
+  }
+</style>
