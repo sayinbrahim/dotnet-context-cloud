@@ -59,12 +59,14 @@ const articles = [
         <li>Hosted MCP server — no local setup</li>
         <li>OAuth via Claude Code, Cursor, Continue.dev</li>
         <li>Focus on EF Core migration safety</li>
-        <li>9 Roslyn tools, custom analyzer plugins</li>
+        <li>11 Roslyn tools, custom analyzer plugins</li>
       </ul>
     </section>
 
     <section class="try-it">
       <h2>Try it locally today</h2>
+      <pre class="code"><code>npm install -g dotnet-context-mcp</code></pre>
+      <p class="note">v0.3.1 stable — 11 MCP tools, including migration-safety analysis.</p>
       <div class="cards">
         {
           tryItLinks.map((link) => (
@@ -75,6 +77,23 @@ const articles = [
           ))
         }
       </div>
+    </section>
+
+    <section class="try-http">
+      <h2>Try HTTP transport (alpha)</h2>
+      <p class="note">
+        v0.4.0-alpha adds an experimental HTTP transport — prep for the hosted service below.
+      </p>
+      <pre class="code"><code>npm install -g dotnet-context-mcp@alpha
+dotnet-context-mcp --transport http --port 3000</code></pre>
+    </section>
+
+    <section class="roadmap">
+      <h2>What's coming</h2>
+      <p class="note">
+        Q4 2026: hosted service with OAuth and Cloudflare Workers. v0.4.0-alpha is available now
+        for early testers — <a href="mailto:sayinhalil23@gmail.com?subject=dotnet-context%20beta">join the beta</a> to get access.
+      </p>
     </section>
 
     <section class="story">
@@ -190,6 +209,24 @@ const articles = [
   .building li::before {
     content: "→ ";
     color: var(--accent);
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    overflow-x: auto;
+    margin-bottom: 0.75rem;
+    white-space: pre;
+  }
+
+  .note {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
   }
 
   .cards {
