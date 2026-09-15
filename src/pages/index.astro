@@ -88,12 +88,26 @@ const articles = [
 dotnet-context-mcp --transport http --port 3000</code></pre>
     </section>
 
+    <section class="private-beta">
+      <h2>Private hosted beta available</h2>
+      <ul>
+        <li>Hosted MCP server running on Azure, API key protected</li>
+        <li>Invite-only for now — 3-5 design partners</li>
+        <li>
+          To request access, email <a href="mailto:sayinhalil23@gmail.com?subject=MCP%20beta%20request">sayinhalil23@gmail.com</a> with
+          "MCP beta request" and a short note about your .NET / EF Core stack
+        </li>
+        <li>Public paid launch: October 2026</li>
+      </ul>
+    </section>
+
     <section class="roadmap">
       <h2>What's coming</h2>
-      <p class="note">
-        Q4 2026: hosted service with OAuth and Cloudflare Workers. v0.4.0-alpha is available now
-        for early testers — <a href="mailto:sayinhalil23@gmail.com?subject=dotnet-context%20beta">join the beta</a> to get access.
-      </p>
+      <ul>
+        <li>Q3 2026: Hosted beta LIVE (private, invite-only)</li>
+        <li>Q4 2026 (October): Public paid launch, $19/dev/month</li>
+        <li>Q1 2027: Team plans, self-hosted option</li>
+      </ul>
     </section>
 
     <section class="story">
@@ -198,7 +212,9 @@ dotnet-context-mcp --transport http --port 3000</code></pre>
     margin-bottom: 1.25rem;
   }
 
-  .building ul {
+  .building ul,
+  .private-beta ul,
+  .roadmap ul {
     list-style: none;
     display: flex;
     flex-direction: column;
@@ -206,8 +222,15 @@ dotnet-context-mcp --transport http --port 3000</code></pre>
     color: var(--text-dim);
   }
 
-  .building li::before {
+  .building li::before,
+  .private-beta li::before,
+  .roadmap li::before {
     content: "→ ";
+    color: var(--accent);
+  }
+
+  .private-beta a,
+  .roadmap a {
     color: var(--accent);
   }
 
