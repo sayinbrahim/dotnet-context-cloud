@@ -19,6 +19,8 @@ const tryItLinks = [
   },
 ];
 
+const POLAR_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_Abth9SqpwUWe3BX5sfzRw0FRBryqNYQoc3Ezi0q6xAR";
+
 const articles = [
   {
     title: "Two Runtimes, One Protocol",
@@ -45,6 +47,9 @@ const articles = [
       <a class="cta" href="mailto:sayinhalil23@gmail.com?subject=dotnet-context%20beta">
         Join Beta Waitlist
       </a>
+      <p class="hero-beta-callout">
+        Beta available — <a href={POLAR_CHECKOUT_URL} target="_blank" rel="noopener">start now, $19/month</a>
+      </p>
     </section>
 
     <section class="problem">
@@ -99,6 +104,18 @@ dotnet-context-mcp --transport http --port 3000</code></pre>
         </li>
         <li>Public paid launch: October 2026</li>
       </ul>
+      <a
+        class="cta cta-polar"
+        href={POLAR_CHECKOUT_URL}
+        target="_blank"
+        rel="noopener"
+      >
+        Start Beta — $19/month
+      </a>
+      <p class="note polar-note">7-day free trial · Cancel anytime · Powered by Polar</p>
+      <p class="note">
+        Or email <a href="mailto:sayinhalil23@gmail.com?subject=dotnet-context%20beta%20-%20questions">sayinhalil23@gmail.com</a> to discuss first
+      </p>
     </section>
 
     <section class="roadmap">
@@ -190,6 +207,26 @@ dotnet-context-mcp --transport http --port 3000</code></pre>
     text-decoration: none;
   }
 
+  .hero-beta-callout {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  .hero-beta-callout a {
+    color: var(--accent);
+  }
+
+  .cta-polar {
+    margin-top: 1.5rem;
+  }
+
+  .polar-note {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.85rem;
+  }
+
   .problem {
     border-left: 2px solid var(--border);
     padding-left: 1.5rem;
@@ -229,7 +266,7 @@ dotnet-context-mcp --transport http --port 3000</code></pre>
     color: var(--accent);
   }
 
-  .private-beta a,
+  .private-beta a:not(.cta),
   .roadmap a {
     color: var(--accent);
   }
